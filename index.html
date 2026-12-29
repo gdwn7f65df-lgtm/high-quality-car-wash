@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مغاسل الجودة العالية للسيارات | السنابل، جدة</title>
+  <style>
+    :root {
+      --bg: #140507;
+      --card: #22090d;
+      --card-2: #2d0d12;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.35);
+      --text: #f9f3e8;
+      --muted: #d6c3b8;
+      --wa: #25d366;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    body {
+      background: radial-gradient(circle at top, #3b0a12 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 14px 48px;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(160deg, var(--card-2), var(--card));
+      border: 1px solid var(--gold-soft);
+      border-radius: 24px;
+      padding: 24px 18px;
+      text-align: center;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.45);
+    }
+    .logo-box {
+      width: min(260px, 100%);
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--gold-soft);
+      background: #420810;
+    }
+    .logo-box img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-soft);
+      color: var(--gold);
+      font-size: 13px;
+      margin-bottom: 10px;
+      background: rgba(212, 175, 55, 0.08);
+    }
+    h1 { font-size: clamp(24px, 5vw, 34px); color: var(--gold); margin-bottom: 8px; }
+    .sub { color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 560px; margin: 0 auto 18px; }
+
+    .controls { margin-top: 18px; display: grid; gap: 12px; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    button.chip {
+      border: 1px solid var(--gold-soft);
+      background: var(--card);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    button.chip.active {
+      background: var(--gold);
+      color: #1b070a;
+      border-color: var(--gold);
+    }
+
+    .grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+    .service {
+      background: var(--card);
+      border: 1px solid var(--gold-soft);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .service h3 { color: var(--gold); font-size: 18px; margin-bottom: 6px; }
+    .service p { color: var(--muted); font-size: 13.5px; line-height: 1.55; }
+    .price-row { display: flex; align-items: baseline; justify-content: space-between; }
+    .price { font-size: 22px; font-weight: 800; color: var(--text); }
+    .price span { font-size: 13px; color: var(--gold); font-weight: 600; }
+    .book-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 12px;
+      background: var(--wa);
+      color: #062110;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card-2);
+      border: 1px solid var(--gold);
+      border-radius: 22px;
+      padding: 20px;
+    }
+    .modal h2 { color: var(--gold); font-size: 20px; margin-bottom: 12px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 5px; }
+    .field input, .field select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--gold-soft);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+    }
+    .modal-actions { display: flex; gap: 10px; margin-top: 14px; }
+    .cancel-btn {
+      flex: 1;
+      padding: 11px;
+      border-radius: 12px;
+      border: 1px solid var(--gold-soft);
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .confirm-btn {
+      flex: 2;
+      padding: 11px;
+      border-radius: 12px;
+      border: none;
+      background: var(--wa);
+      color: #062110;
+      font-weight: 800;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="logo-box">
+        <img src="IMG_4097.jpeg" alt="شعار مغاسل الجودة العالية للسيارات" />
+      </div>
+      <div class="badge">السنابل، جدة • معاينة تجريبية</div>
+      <h1>مغاسل الجودة العالية للسيارات</h1>
+      <p class="sub">عناية متكاملة بمركبتك باستخدام مواد احترافية. اختر حجم السيارة والخدمة واحجز مباشرة عبر واتساب.</p>
+
+      <div class="controls">
+        <div class="bar" id="sizeBar">
+          <button class="chip active" data-size="small">سيارة صغيرة</button>
+          <button class="chip" data-size="mid">سيارة وسط</button>
+          <button class="chip" data-size="large">سيارة كبيرة</button>
+        </div>
+        <div class="bar" id="catBar">
+          <button class="chip active" data-cat="all">الكل</button>
+          <button class="chip" data-cat="wash">غسيل وواكس</button>
+          <button class="chip" data-cat="polish">تلميع وحماية</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid" id="servicesGrid"></section>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <h2>تأكيد حجز الموعد</h2>
+      <div class="field">
+        <label>الخدمة المختارة</label>
+        <input type="text" id="mService" readonly />
+      </div>
+      <div class="field">
+        <label>حجم السيارة</label>
+        <input type="text" id="mSize" readonly />
+      </div>
+      <div class="field">
+        <label>اسمك</label>
+        <input type="text" id="mName" placeholder="مثال: جابر" />
+      </div>
+      <div class="field">
+        <label>الوقت المفضل</label>
+        <select id="mTime">
+          <option>اليوم - الفترة المسائية</option>
+          <option>غداً - الفترة الصباحية</option>
+          <option>غداً - الفترة المسائية</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button class="cancel-btn" id="closeModal">إلغاء</button>
+        <button class="confirm-btn" id="sendWa">إرسال عبر واتساب</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_PHONE = "966508487527";
+    const SIZES = { small: "سيارة صغيرة", mid: "سيارة وسط", large: "سيارة كبيرة" };
+    const SERVICES = [
+      { id: "vip", cat: "wash", name: "غسيل VIP وتعقيم داخلي", desc: "غسيل خارجي بالبخار، تنظيف عميق للمقصورة، وتلميع الكفرات.", prices: { small: 160, mid: 190, large: 230 } },
+      { id: "wax", cat: "wash", name: "غسيل + واكس حماية", desc: "إزالة الشوائب مع طبقة شمعية تعطي لمعاناً واضحاً وطرداً للماء.", prices: { small: 240, mid: 280, large: 340 } },
+      { id: "polish", cat: "polish", name: "تلميع داخلي وخارجي", desc: "إزالة الخدوش السطحية وتجديد لمعان الطلاء مع عناية بالمقاعد.", prices: { small: 550, mid: 650, large: 780 } },
+      { id: "nano", cat: "polish", name: "حماية نانو سيراميك", desc: "طبقة حماية متقدمة للطلاء ضد الشمس والعوامل الجوية مع ضمان.", prices: { small: 1200, mid: 1450, large: 1750 } }
+    ];
+
+    let currentSize = "small";
+    let currentCat = "all";
+    let selectedService = null;
+
+    const grid = document.getElementById("servicesGrid");
+    const backdrop = document.getElementById("modalBackdrop");
+
+    function render() {
+      const list = SERVICES.filter(s => currentCat === "all" || s.cat === currentCat);
+      grid.innerHTML = list.map(s => `
+        <article class="service">
+          <div>
+            <h3>${s.name}</h3>
+            <p>${s.desc}</p>
+          </div>
+          <div>
+            <div class="price-row" style="margin-bottom:10px;">
+              <span style="color:var(--muted);font-size:13px;">${SIZES[currentSize]}</span>
+              <div class="price">${s.prices[currentSize]} <span>ر.س</span></div>
+            </div>
+            <button class="book-btn" onclick="openBooking('${s.id}')">احجز عبر واتساب</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.getElementById("sizeBar").addEventListener("click", e => {
+      const btn = e.target.closest("button[data-size]");
+      if (!btn) return;
+      currentSize = btn.dataset.size;
+      document.querySelectorAll("#sizeBar .chip").forEach(b => b.classList.toggle("active", b === btn));
+      render();
+    });
+
+    document.getElementById("catBar").addEventListener("click", e => {
+      const btn = e.target.closest("button[data-cat]");
+      if (!btn) return;
+      currentCat = btn.dataset.cat;
+      document.querySelectorAll("#catBar .chip").forEach(b => b.classList.toggle("active", b === btn));
+      render();
+    });
+
+    window.openBooking = function(id) {
+      selectedService = SERVICES.find(s => s.id === id);
+      document.getElementById("mService").value = `${selectedService.name} (${selectedService.prices[currentSize]} ر.س)`;
+      document.getElementById("mSize").value = SIZES[currentSize];
+      backdrop.classList.add("open");
+    };
+
+    document.getElementById("closeModal").onclick = () => backdrop.classList.remove("open");
+    backdrop.addEventListener("click", e => { if (e.target === backdrop) backdrop.classList.remove("open"); });
+
+    document.getElementById("sendWa").onclick = () => {
+      const name = document.getElementById("mName").value.trim() || "عميل";
+      const time = document.getElementById("mTime").value;
+      const price = selectedService.prices[currentSize];
+      const msg = `السلام عليكم، حاب أحجز موعد في مغاسل الجودة العالية (السنابل - جدة):%0A• الاسم: ${encodeURIComponent(name)}%0A• الخدمة: ${encodeURIComponent(selectedService.name)}%0A• حجم السيارة: ${encodeURIComponent(SIZES[currentSize])}%0A• السعر التقديري: ${price} ر.س%0A• الموعد: ${encodeURIComponent(time)}`;
+      window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${msg}`, "_blank");
+    };
+
+    render();
+  </script>
+</body>
+</html>
